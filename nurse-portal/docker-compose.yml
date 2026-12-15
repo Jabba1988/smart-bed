@@ -1,0 +1,23 @@
+services:
+  nurse-portal:
+    build: .
+    image: smart-mattress/nurse-portal:latest
+    container_name: nurse-portal
+    restart: unless-stopped
+    ports:
+      - "3000:3000"          # портал медсестры и экран планшета
+    environment:
+      # DEMO_MODE=false — продакшн: данные с реальных матрасов
+      # приходят через POST /api/ingest
+      DEMO_MODE: "true"
+      # секрет шлюза матрасов (требуется в заголовке X-Device-Token
+      # для /api/ingest, если задан)
+      # INGEST_TOKEN: "change-me"
+      # регламент смены положения, мин
+      TURN_LIMIT: "120"
+    volumes:
+      # хранилище: реестр пациентов, история, журнал — переживает пересборку
+      - nurse-data:/app/data
+
+volumes:
+  nurse-data:

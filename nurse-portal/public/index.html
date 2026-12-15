@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умный матрас — портал медсестры</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='10' width='28' height='14' rx='5' fill='%230e7490'/%3E%3Ccircle cx='9' cy='20' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='17' cy='20' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='25' cy='20' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function () {
+  var t = localStorage.getItem('theme') ||
+    (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <strong>Умный матрас</strong>
+      <small>портал медсестры · отделение №2</small>
+    </div>
+  </div>
+  <div class="top-status">
+    <div class="chip chip-demo" id="demoChip" hidden>ДЕМО · <span id="demoScenario">обычный режим</span></div>
+    <div class="conn" id="conn"><span class="dot"></span> связь с матрасами</div>
+    <div class="clock">
+      <span id="clock">--:--</span>
+      <small id="clockSpeed"></small>
+    </div>
+    <a class="top-link" href="/tablet.html" target="_blank" rel="noopener">Экран планшета</a>
+    <button class="theme-btn" id="themeToggle" aria-label="Переключить тему"></button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="dash">Палаты</button>
+  <button class="tab" data-tab="alerts">Тревоги <span class="badge" id="alertBadge" hidden>0</span></button>
+  <button class="tab" data-tab="demo">Демо-режим</button>
+</nav>
+
+<main>
+
+  <!-- ============ Палаты ============ -->
+  <section id="tab-dash" class="panel">
+    <div class="dash-head">
+      <div class="ward-filter" id="wardFilter">
+        <button class="wf-btn active" data-ward="0">Все койки</button>
+        <button class="wf-btn" data-ward="1">Палата 1</button>
+        <button class="wf-btn" data-ward="2">Палата 2</button>
+      </div>
+      <div class="summary" id="summary"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ============ Тревоги ============ -->
+  <section id="tab-alerts" class="panel" hidden>
+    <div class="section-head">
+      <h2>Активные тревоги</h2>
+      <div class="sound-toggle">
+        <label><input type="checkbox" id="soundToggle" checked> звук тревог</label>
+      </div>
+    </div>
+    <div id="activeAlerts" class="alert-list"></div>
+
+    <h2 class="mt">Журнал событий отделения</h2>
+    <div id="eventLog" class="event-log"></div>
+  </section>
+
+  <!-- ============ Демо ============ -->
+  <section id="tab-demo" class="panel" hidden>
+    <div class="demo-intro">
+      <h2>Демо-режим для презентации</h2>
+      <p>В демо-режиме портал получает данные с шести виртуальных матрасов: пульс, дыхание и положение тела
+      каждого пациента обновляются каждую секунду в реальном времени. Запустите один из сценариев ниже,
+      чтобы показать работу тревог. Скоростью времени можно управлять: при ×60 одна секунда презентации
+      равна одной минуте в отделении.</p>
+    </div>
+
+    <div class="demo-block">
+      <h3>Скорость времени</h3>
+      <div class="speed-row" id="speedRow">
+        <button data-speed="1">×1 — реальное время</button>
+        <button data-speed="60" class="active">×60 — презентация</button>
+        <button data-speed="300">×300 — сутки за 5 минут</button>
+      </div>
+    </div>
+
+    <div class="demo-block">
+      <h3>Сценарии</h3>
+      <div class="scenario-grid" id="scenarioGrid"></div>
+    </div>
+
+    <div class="demo-block">
+      <button class="btn-reset" id="resetBtn">Сбросить демо-данные</button>
+      <p class="hint">Сброс возвращает время отделения к 08:00, генерирует новую предысторию за 4 часа и снимает все сценарии.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Карточка пациента ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-head">
+    <div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-sub" id="mSub"></div>
+    </div>
+    <button class="modal-close" id="mClose" aria-label="Закрыть">×</button>
+  </div>
+  <div class="modal-vitals" id="mVitals"></div>
+  <div class="modal-body" id="mBody"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  smart-care:
+    build:
+      context: .
+    ports:
+      - "8080:80"
+    restart: unless-stopped

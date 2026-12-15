@@ -1,0 +1,145 @@
+/* =========================================================
+   «Умный матрас» — экран планшета у постели
+   Крупные элементы, тач-дружелюбные кнопки, светлая/тёмная темы
+   ========================================================= */
+
+.tablet-body { display: flex; flex-direction: column; min-height: 100vh; }
+.tablet-topbar { flex-wrap: wrap; gap: 10px 18px; }
+
+/* ---------- Выбор койки ---------- */
+.beds { display: flex; gap: 8px; flex-wrap: wrap; }
+.bed-btn {
+  min-width: 52px; height: 40px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06);
+  color: #eaf6fb; font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 7px; padding: 0 12px;
+}
+.bed-btn:hover { background: rgba(255,255,255,.14); }
+.bed-btn.active { background: #38bdf8; border-color: #38bdf8; color: #06202c; box-shadow: 0 0 0 2px rgba(56,189,248,.35); }
+.bed-btn small { display: block; font-size: 10px; font-weight: 600; color: #9fc7d6; line-height: 1; }
+.bed-btn.active small { color: #06202c; }
+
+/* ---------- Цветной статус койки ---------- */
+.bed-dot {
+  width: 11px; height: 11px; border-radius: 50%; flex: none;
+  border: 2px solid rgba(0, 0, 0, .25);
+}
+.bed-dot.d-ok { background: #34d399; }
+.bed-dot.d-warn { background: #fbbf24; }
+.bed-dot.d-crit { background: #f87171; animation: bedblink 1.1s infinite; }
+
+/* рамка и фон по статусу */
+.bed-btn.st-ok { border-color: rgba(52, 211, 153, .45); }
+.bed-btn.st-warn { border-color: #d97706; background: rgba(180, 83, 9, .25); }
+.bed-btn.st-crit { border-color: #ef4444; background: rgba(185, 28, 28, .32); }
+.bed-btn.st-warn small { color: #fcd9a4; }
+.bed-btn.st-crit small { color: #f3b0b0; }
+
+/* активная койка сохраняет статусную точку, но подсвечена бирюзовым */
+.bed-btn.st-warn.active, .bed-btn.st-crit.active {
+  background: #38bdf8; border-color: #38bdf8; color: #06202c;
+}
+.bed-btn.active .bed-dot { border-color: rgba(6, 32, 44, .3); }
+@keyframes bedblink { 50% { opacity: .25; } }
+
+/* ---------- Баннер тревоги ---------- */
+.tablet-alert {
+  padding: 14px 24px; font-size: 19px; font-weight: 700; color: #fff;
+  background: var(--red); letter-spacing: .2px;
+}
+.tablet-alert.warn { background: var(--amber); color: #241703; }
+.tablet-alert:blank { display: none; }
+.tablet-alert .ta-multi { font-weight: 500; font-size: 15px; }
+
+/* легенда статусов коек */
+.bed-legend {
+  display: flex; gap: 18px; flex-wrap: wrap; padding: 0 26px 12px;
+  font-size: 12.5px; color: var(--ink-2); background: var(--bg);
+}
+.bed-legend .lg { display: inline-flex; align-items: center; gap: 7px; }
+.bed-legend .lg i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.bed-legend .lg.ok i { background: #34d399; }
+.bed-legend .lg.warn i { background: #fbbf24; }
+.bed-legend .lg.crit i { background: #f87171; }
+
+/* ---------- Пациент ---------- */
+.tablet-patient {
+  padding: 14px 26px 6px; background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.tp-name { font-size: 25px; font-weight: 800; }
+.tp-sub { font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
+
+/* ---------- Сетка плиток ---------- */
+.tablet-grid {
+  flex: 1; display: grid; gap: 18px; padding: 18px 26px 10px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: stretch;
+}
+.t-tile {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 20px 26px;
+  display: flex; flex-direction: column;
+}
+.t-label {
+  font-size: 15px; font-weight: 700; color: var(--ink-2);
+  letter-spacing: .6px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 9px;
+}
+.ic { width: 21px; height: 21px; }
+.ic-heart { fill: var(--chart-hr); animation: heartbeat 1s infinite; }
+.ic-lungs { fill: none; stroke: var(--chart-rr); stroke-width: 1.8; stroke-linecap: round; animation: breathe 4s infinite; }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+.t-big {
+  font-size: clamp(64px, 11.5vw, 118px); font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums; margin-top: 8px;
+}
+.t-hr { color: var(--chart-hr); }
+.t-rr { color: var(--chart-rr); }
+.t-big.bad { color: var(--red); }
+.t-unit { font-size: 17px; color: var(--ink-2); font-weight: 600; margin-top: 2px; }
+
+.t-spark { width: 100%; height: 54px; margin-top: auto; }
+
+/* ---------- Положение тела ---------- */
+.t-pos { display: flex; align-items: center; gap: 22px; margin-top: 14px; flex: 1; }
+.t-pos-ic { width: 118px; height: 82px; flex: none; }
+.t-pos-name { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.15; }
+.t-since { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
+
+/* ---------- Профилактика пролежней ---------- */
+.t-turn-num { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; margin-top: 10px; line-height: 1.1; }
+.t-turn-num.over { color: var(--red); }
+.t-turnbar { height: 12px; border-radius: 7px; background: var(--grid); overflow: hidden; margin-top: 12px; }
+.t-turnbar i { display: block; height: 100%; width: 0; background: #38bdf8; border-radius: 7px; transition: width .4s ease; }
+.t-turnbar i.over { background: var(--red); }
+.t-reglament { font-size: 13.5px; color: var(--ink-2); margin-top: 9px; }
+.t-btn {
+  margin-top: auto; align-self: stretch;
+  border: 0; border-radius: 12px; background: var(--teal); color: #06202c;
+  font-size: 18px; font-weight: 800; padding: 16px 20px; cursor: pointer;
+  min-height: 62px;
+}
+html[data-theme="light"] .t-btn { color: #fff; }
+.t-btn:hover { filter: brightness(1.08); }
+.t-btn:active { transform: scale(.985); }
+
+.t-hint { padding: 12px 26px 18px; font-size: 12.5px; color: var(--ink-2); }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+
+/* ---------- Планшет в портрете / телефон ---------- */
+@media (max-width: 900px) {
+  .tablet-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .t-spark { height: 44px; }
+  .t-pos-ic { width: 92px; height: 64px; }
+}
+@media (max-width: 560px) {
+  .tablet-topbar { padding: 10px 14px; }
+  .tp-name { font-size: 20px; }
+  .tablet-grid { padding: 12px 14px 6px; gap: 12px; }
+  .t-tile { padding: 14px 18px; }
+  .t-btn { font-size: 16px; min-height: 56px; }
+}
